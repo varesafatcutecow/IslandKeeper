@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="IslandKeeper" width="120"/>
+</p>
+
 <div align="center">
 
 <a href="https://github.com/varesafatcutecow/IslandKeeper/releases/latest"><img src="https://img.shields.io/badge/%E2%86%93%20%E4%B8%8B%E8%BD%BD%20APK-v1.3-2ea44f?style=for-the-badge" alt="Download APK"/></a>

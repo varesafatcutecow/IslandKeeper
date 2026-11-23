@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 前台服务基础权限（Android 9+ 必需） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 14(API34)+ 对 mediaPlayback 类型 FGS 的专用权限，不声明会抛 SecurityException -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Android 13+ 通知运行时权限；常驻通知与兜底提示都依赖它 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 申请忽略电池优化（跳转系统对话框用） -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- 开机自启（带后台启动限制兜底，见 BootReceiver） -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- 刻意不申请 INTERNET / 读取外部存储 / 无障碍 / VPN 等权限：
+         本项目是纯本地媒体会话投放器，不上架、不联网、不监听通知。 -->
+
+    <application
+        android:name=".KeeperApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- v1.1：Compose 单 Activity，设置向导/诊断/图文步骤合并进 Dock 三个 Tab -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 常驻引擎：必须是 mediaPlayback 类型，否则 Android 14+ 会拒绝 FGS，
+             且系统媒体框架/原子随身听也不会把它识别为活跃音源。 -->
+        <service
+            android:name=".IslandService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            android:stopWithTask="false" />
+
+        <!-- 媒体键 / 拔插耳机：收到后绝不真暂停，只把状态重新推回 PLAYING -->
+        <receiver
+            android:name=".MediaButtonReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.media.AUDIO_BECOMING_NOISY" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 通知上的「关闭常驻」按钮 / 恢复播放，仅本应用可发 -->
+        <receiver
+            android:name=".ActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="cn.islandkeeper.ACTION_STOP" />
+                <action android:name="cn.islandkeeper.ACTION_RESUME" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 开机自启；Android 12+ 后台启动 FGS 被限制时改为发通知让用户点一次（见代码注释） -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 可选增强：快捷设置磁贴 -->
+        <service
+            android:name=".KeeperTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_island"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 配置属于本机状态，不随备份/换机恢复，避免出现「开关显示开但服务没跑」的不一致 -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="islandkeeper.xml" />
+    <exclude domain="file" path="cover_custom.png" />
+</full-backup-content>

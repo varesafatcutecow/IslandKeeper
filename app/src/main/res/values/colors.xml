@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pink_primary">#FFD35F92</color>
+    <color name="pink_dark">#FFB03E73</color>
+    <color name="ic_launcher_background">#FFFCEBF2</color>
+    <color name="window_bg">#FFF6F7FB</color>
+    <!-- 开屏窗口底色：白天浅白（夜间由 values-night 提供暗白），非壁纸图。 -->
+    <color name="splash_bg">#FFF6F7FB</color>
+    <color name="card_bg">#FFFFFFFF</color>
+    <color name="card_stroke">#FFE9E4EE</color>
+    <color name="text_main">#FF22202A</color>
+    <color name="text_sub">#FF7A7385</color>
+    <color name="ok">#FF1B8A5A</color>
+    <color name="warn">#FFD0571F</color>
+    <color name="danger">#FFC62828</color>
+</resources>

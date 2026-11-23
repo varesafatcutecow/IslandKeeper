@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 系统深色模式开启时命中：开屏窗口底色由浅白切为暗白（深灰），经典「灰底+图标」观感。
+         Resources 层按 Configuration.uiMode 选择，与主题 parent 无关；仅窗口期可见。 -->
+    <color name="splash_bg">#FF1C1C1E</color>
+</resources>

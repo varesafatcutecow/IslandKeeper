@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 使用平台 Material 主题，不需要 AppCompat / Material Components 依赖 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/pink_primary</item>
+        <item name="android:colorPrimaryDark">@color/pink_dark</item>
+        <item name="android:colorAccent">@color/pink_primary</item>
+        <item name="android:statusBarColor">@color/pink_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/window_bg</item>
+        <!-- 开屏底色跟随系统深色模式：白天浅白（本文件）/ 夜间暗白（values-night），非壁纸图。 -->
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <!-- Android 12+ 系统 SplashScreen 背景显式指向同一资源，确保夜间也切暗白（minSdk 31 全覆盖） -->
+        <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
+        <item name="android:textColorSecondary">@color/text_sub</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

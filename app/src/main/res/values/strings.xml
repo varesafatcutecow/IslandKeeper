@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IslandKeeper</string>
+    <string name="tile_label">常驻岛</string>
+    <string name="channel_keeper">常驻播放（静默）</string>
+    <string name="channel_keeper_desc">保持媒体会话活跃，已设为低 importance 且无声音，可手动改为完全静默</string>
+    <string name="channel_restore">恢复常驻提醒</string>
+    <string name="channel_restore_desc">系统阻止后台启动常驻服务时，点此通知打开 App 恢复</string>
+    <string name="notif_stop">关闭常驻</string>
+    <string name="notif_title">常驻播放中</string>
+    <string name="notif_text">点击返回 IslandKeeper</string>
+    <string name="restore_title">岛已暂停，请点一下恢复</string>
+    <string name="restore_text">系统限制了后台自启，点击后自动恢复常驻</string>
+</resources>

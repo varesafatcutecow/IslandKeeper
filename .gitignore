@@ -1,0 +1,29 @@
+# Gradle / 构建产物
+.gradle/
+build/
+app/build/
+.kotlin/
+*.apk
+*.idsig
+*.aab
+
+# 本地签名密钥与密码（绝不提交）
+signing/*.jks
+signing/*.keystore
+*.jks
+*.keystore
+local.properties
+*token*
+*.pat
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 系统 / 临时
+*.log
+/captures/
+.externalNativeBuild/
+.cxx/
